@@ -133,7 +133,7 @@ body.open #panel{opacity:1;transform:none;pointer-events:auto}
   </header>
   <div class="body" id="pbody">
 
-    <section class="pane" data-s="about" data-sec="Sector 01 — The Core" data-ttl="About me">
+    <section class="pane" data-s="about" data-sec="Sector 01 · The Sun" data-ttl="About me">
       <p class="lead">I'm Vijayamani, an AI filmmaker and YouTube creator from Salem, India.</p>
       <p>I make long-form AI films and science explainers, and I take each one from the first idea to the final cut: story, script, AI visuals, code-based animation, voice-over and editing. I also build games with AI, leading the design, the feel and the game logic.</p>
       <dl class="kv">
@@ -144,7 +144,7 @@ body.open #panel{opacity:1;transform:none;pointer-events:auto}
       <div class="btns"><button class="btn main" data-go="projects">See projects</button><button class="btn" data-go="contact">Contact</button></div>
     </section>
 
-    <section class="pane" data-s="projects" data-sec="Sector 02 — Inner Ring" data-ttl="Featured projects">
+    <section class="pane" data-s="projects" data-sec="Sector 02 · O’Neill cylinder city" data-ttl="Featured projects">
       <article class="card">
         <a class="th" href="https://youtu.be/dodawv225qw" target="_blank" rel="noopener" style="--a:#3b1450;--b:#d8742c" aria-label="Watch The Gods Next Door on YouTube"><img data-id="dodawv225qw" alt="" loading="lazy"></a>
         <div><h3><a href="https://youtu.be/dodawv225qw" target="_blank" rel="noopener">The Gods Next Door</a></h3><p>Long-form AI film.</p><ul class="tags"><li>AI images</li><li>AI video</li><li>Voice-over</li><li>Editing</li></ul></div>
@@ -167,14 +167,14 @@ body.open #panel{opacity:1;transform:none;pointer-events:auto}
       </article>
     </section>
 
-    <section class="pane" data-s="skills" data-sec="Sector 03 — Mid Ring" data-ttl="Skills and tools">
+    <section class="pane" data-s="skills" data-sec="Sector 03 · Stanford torus city" data-ttl="Skills and tools">
       <div class="grp"><h3>Craft</h3><ul class="tags"><li>Storytelling</li><li>Scriptwriting</li><li>Creative direction</li><li>Voice-over</li><li>Dubbing</li></ul></div>
       <div class="grp"><h3>AI production</h3><ul class="tags"><li>AI filmmaking</li><li>Image generation</li><li>Video generation</li><li>Prompt engineering</li><li>Code-based animation</li><li>AI-assisted game development</li></ul></div>
       <div class="grp"><h3>AI tools</h3><ul class="tags"><li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Grok</li><li>Perplexity</li></ul></div>
       <div class="grp"><h3>Edit and sound</h3><ul class="tags"><li>DaVinci Resolve</li><li>PowerDirector</li><li>Filmora</li><li>Adobe Audition</li><li>Audacity</li></ul></div>
     </section>
 
-    <section class="pane" data-s="experience" data-sec="Sector 04 — Outer Ring" data-ttl="Experience and education">
+    <section class="pane" data-s="experience" data-sec="Sector 04 · Relay station" data-ttl="Experience and education">
       <ul class="tl">
         <li><span class="when">Now</span><h3>Content Creator, Science Multiverse</h3><p>Long-form science explainers on YouTube, animated with code and AI images, with voice-over.</p></li>
         <li><span class="when">6 years</span><h3>Content Creator, Movie Multiverse</h3><p>Entertainment videos on YouTube, and long-form AI films of 15–60 minutes over the past year.</p></li>
@@ -185,7 +185,7 @@ body.open #panel{opacity:1;transform:none;pointer-events:auto}
       </ul>
     </section>
 
-    <section class="pane" data-s="contact" data-sec="Sector 05 — Relay Satellite" data-ttl="Contact and links">
+    <section class="pane" data-s="contact" data-sec="Sector 05 · Bernal sphere habitat" data-ttl="Contact and links">
       <p>Have a film, a channel or a game in mind? Write to me.</p>
       <a class="mail" href="mailto:aioptimist777@gmail.com">aioptimist777@gmail.com</a>
       <ul class="links">
@@ -249,7 +249,7 @@ let raf=0,last=0,time=0,lastInput=0,glideUntil=0,moved=false,dragging=false;
 
 /* ---------- camera state: current (C) eases toward goal (G) ---------- */
 const C={th:.6,ph:1.22,d:930,tx:0,ty:0,tz:0,ox:0,oy:0},G={...C};
-const MIN_D=8,MAX_D=2400;
+const MIN_D=.15,MAX_D=2400;
 function layout(){W=innerWidth;H=innerHeight;narrow=W<=760||W/H<.9}
 function restDist(){return narrow?clamp(813/(W/H),900,2200):930}
 function offsets(isOpen){ // shifts the scene so the subject sits in the free part of the screen
@@ -262,7 +262,7 @@ function nearest(a,ref){return a+Math.round((ref-a)/(PI*2))*PI*2}
 function setFocus(id){
   layout();const o=offsets(true);G.ox=o.ox;G.oy=o.oy;
   if(id==='about'){G.tx=G.ty=G.tz=0;G.d=narrow?900:470;return}
-  const p=pos[id];G.tx=p.x;G.ty=p.y;G.tz=p.z;G.d=narrow?120:82;
+  const p=pos[id];G.tx=p.x;G.ty=p.y;G.tz=p.z;G.d=narrow?17:11;
   const u=p.clone().normalize();                      // look at the station from outside, Sun behind it
   G.th=nearest(Math.atan2(u.x,u.z)+.55,G.th);G.ph=clamp(Math.acos(clamp(u.y,-1,1))-.18,.45,2.7);
 }
@@ -271,7 +271,7 @@ function setFocus(id){
 const ringQ=RINGS.map(g=>new T.Quaternion().setFromEuler(new T.Euler(g.rx,0,g.rz)));
 function ringPoint(ri,t,dr,dy,out){const r=RINGS[ri].r+dr;return out.set(r*Math.cos(t),dy,r*Math.sin(t)).applyQuaternion(ringQ[ri])}
 const pos={about:new T.Vector3()};
-for(const id of IDS){const s=STATION[id];if(s)pos[id]=ringPoint(s.ring,s.t,RINGS[s.ring].w+15,0,new T.Vector3())}
+for(const id of IDS){const s=STATION[id];if(s)pos[id]=ringPoint(s.ring,s.t,RINGS[s.ring].w+4,0,new T.Vector3())}
 
 const cam=new T.PerspectiveCamera(38,W/H,1,12000);
 const nodes=$$('.node').map(el=>({el,id:el.dataset.go,p:pos[el.dataset.go],flip:false,far:false}));
@@ -281,7 +281,7 @@ function placeCam(){
   const sp=Math.sin(C.ph);
   cam.position.set(C.tx+C.d*sp*Math.sin(C.th),C.ty+C.d*Math.cos(C.ph),C.tz+C.d*sp*Math.cos(C.th));
   if(cam.position.length()<SUN_R*1.05)cam.position.setLength(SUN_R*1.05);   // never inside the Sun
-  cam.near=clamp(C.d*.006,.12,4);
+  cam.near=clamp(C.d*.004,.004,4);
   cam.lookAt(C.tx,C.ty,C.tz);cam.aspect=W/H;cam.setViewOffset(W,H,-C.ox,-C.oy,W,H);cam.updateMatrixWorld(true);
 }
 function placeNodes(){
@@ -307,7 +307,7 @@ function placeNodes(){
    Texture atlas, drawn once: 16 tiles of surface material.
    Colour, roughness/metalness and glow share one layout.
 ================================================================ */
-const TL={PV:0,GOLD:1,ALU:2,RAD:3,MIR:4,CARB:5,FILM:6,HOT:7,BUS:8,LAMP:9,DARK:10,KAPT:11};
+const TL={PV:0,GOLD:1,ALU:2,RAD:3,MIR:4,CARB:5,FILM:6,HOT:7,BUS:8,LAMP:9,DARK:10,KAPT:11,CITY:12,WIN:13,HULL:14,FARM:15};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function drawAtlas(S){
   const mk=()=>{const c=document.createElement('canvas');c.width=c.height=S;return c};
@@ -366,6 +366,23 @@ function drawAtlas(S){
   // kapton back of blankets
   tile(TL.KAPT,(x,y)=>{C.fillStyle='#b88a3e';C.fillRect(x,y,q,q);orm(TL.KAPT,.45,.3);
     for(let k=0;k<44;k++){C.fillStyle='rgba(90,60,20,.35)';C.fillRect(x,y+k*q/44,q,px)}});
+  // city seen through habitat windows: land, streets and warm lights
+  tile(TL.CITY,(x,y)=>{C.fillStyle='#141a14';C.fillRect(x,y,q,q);orm(TL.CITY,.7,0);
+    for(let k=0;k<160;k++){C.fillStyle=`hsla(${90+R()*50},${20+R()*25}%,${10+R()*12}%,.6)`;C.fillRect(x+R()*q,y+R()*q,q*(.03+R()*.1),q*(.03+R()*.1))}
+    const g=q/24;for(let k=0;k<24;k++){C.fillStyle='rgba(60,60,55,.5)';C.fillRect(x+k*g,y,px,q);C.fillRect(x,y+k*g,q,px)}
+    for(let k=0;k<1400;k++){const cx=x+R()*q,cy=y+R()*q,hub=Math.sin(cx*.04)*Math.cos(cy*.05)>.1;if(!hub&&R()<.6)continue;
+      const c=R()<.8?'#ffc77a':'#cfe4ff',z=px*(1+R()*1.5);C.fillStyle=c;C.fillRect(cx,cy,z,z);E.fillStyle=c;E.fillRect(cx,cy,z,z)}});
+  // habitat window glass, faint city glow behind it
+  tile(TL.WIN,(x,y)=>{C.fillStyle='#0d1626';C.fillRect(x,y,q,q);orm(TL.WIN,.08,.6);
+    for(let k=1;k<16;k++){C.fillStyle='#5a6474';C.fillRect(x,y+k*q/16,q,px*2);O.fillStyle='rgb(255,90,230)';O.fillRect(x,y+k*q/16,q,px*2)}
+    for(let k=0;k<500;k++){const c='rgba(255,200,130,.5)',z=px*1.2;E.fillStyle=c;E.fillRect(x+R()*q,y+R()*q,z,z)}});
+  // armoured hull plates
+  tile(TL.HULL,(x,y)=>{C.fillStyle='#8c9198';C.fillRect(x,y,q,q);orm(TL.HULL,.55,.5);
+    const n=12,g=q/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const l=R()*14;C.fillStyle=`hsl(215,6%,${50+l}%)`;C.fillRect(x+i*g+px,y+j*g+px,g-px*2,g-px*2)}});
+  // farm rings: green fields with grow-light rows
+  tile(TL.FARM,(x,y)=>{C.fillStyle='#24461f';C.fillRect(x,y,q,q);orm(TL.FARM,.6,0);
+    for(let k=0;k<20;k++){C.fillStyle=k%2?'#3d6b2c':'#2c5424';C.fillRect(x,y+k*q/20,q,q/20)}
+    for(let k=0;k<10;k++){C.fillStyle='#e8d9ff';C.fillRect(x,y+k*q/10,q,px*1.5);E.fillStyle='rgba(220,200,255,.6)';E.fillRect(x,y+k*q/10,q,px*1.5)}});
   return{cc,oc,ec};
 }
 function region(i){const u=(i%4)/4,v=1-((i>>2)+1)/4,e=.006;return[u+e,v+e,u+.25-e,v+.25-e]}
@@ -448,6 +465,42 @@ function collectorRosa(){ // roll-out thin-film blankets on a mast
   for(const x of[-1.58,-.16,.16,1.58])k.add(new T.BoxGeometry(.035,1.42,.035),TL.ALU,M(x,0,-.02));
   k.add(new T.BoxGeometry(.32,.32,.32),TL.GOLD,M(0,0,-.22));
   k.add(new T.BoxGeometry(.02,.9,.6),TL.RAD,M(0,0,-.62));
+  return k.merge();
+}
+function oneill(){ // O'Neill cylinder pair: alternating land and window strips, hinged mirrors, farm rings
+  const k=new Kit(),r=1,L=6;
+  for(const x of[-1.35,1.35]){
+    for(let i=0;i<6;i++)k.add(new T.CylinderGeometry(r,r,L,8,1,true,i*PI/3,PI/3),i%2?TL.CITY:TL.HULL,M(x,0,0,PI/2));
+    for(const z of[-L/2,L/2])k.add(new T.CircleGeometry(r,24),TL.HULL,M(x,0,z,z<0?PI:0));
+    for(let i=0;i<3;i++){const a=i*2*PI/3+PI/6;k.sheet(new T.PlaneGeometry(.95,L*.9),TL.MIR,TL.ALU,
+      new T.Matrix4().makeTranslation(x,0,L/2).multiply(new T.Matrix4().makeRotationZ(a)).multiply(new T.Matrix4().makeTranslation(0,r+.02,0)).multiply(new T.Matrix4().makeRotationX(-.5)).multiply(new T.Matrix4().makeTranslation(0,0,-L*.45)).multiply(new T.Matrix4().makeRotationX(-PI/2)))}
+    for(let i=0;i<5;i++)k.add(new T.TorusGeometry(1.45,.12,6,30),TL.FARM,M(x,0,-L/2-.25-i*.3));
+    k.add(new T.CylinderGeometry(.25,.25,1.8,12),TL.BUS,M(x,0,-L/2-.8,PI/2));
+  }
+  k.add(new T.BoxGeometry(2.7,.2,.2),TL.ALU,M(0,0,-L/2-.6));k.add(new T.BoxGeometry(2.7,.2,.2),TL.ALU,M(0,0,L/2-.2));
+  return k.merge();
+}
+function torusCity(){ // Stanford torus: a ring city, hub, spokes, overhead mirror, radiators
+  const k=new Kit();
+  k.add(new T.TorusGeometry(2.2,.42,12,72),TL.CITY);
+  k.add(new T.TorusGeometry(2.2,.44,4,72,PI*2),TL.WIN,M(0,0,.05,0,0,0,V(1,1,.35)));
+  k.add(new T.SphereGeometry(.45,16,12),TL.HULL);
+  for(let i=0;i<6;i++){const a=i*PI/3;k.strut(V(Math.cos(a)*.4,Math.sin(a)*.4,0),V(Math.cos(a)*1.8,Math.sin(a)*1.8,0),.12,TL.ALU)}
+  k.strut(V(0,0,.4),V(0,0,2.2),.1,TL.ALU);
+  k.sheet(new T.CircleGeometry(1.5,32),TL.MIR,TL.ALU,M(0,0,2.2,PI/4));
+  for(const s of[-1,1])k.add(new T.BoxGeometry(.04,1.6,1.2),TL.RAD,M(s*.6,0,-.9));
+  k.add(new T.CylinderGeometry(.18,.18,1.4,10),TL.BUS,M(0,0,-.6,PI/2));
+  return k.merge();
+}
+function bernal(){ // Bernal sphere: lit equatorial window band, farm tori along the axis, comm dishes
+  const k=new Kit(),r=1.5;
+  k.add(new T.SphereGeometry(r,32,8,0,PI*2,0,PI*.38),TL.HULL,M(0,0,0,PI/2));
+  k.add(new T.SphereGeometry(r,32,6,0,PI*2,PI*.38,PI*.24),TL.CITY,M(0,0,0,PI/2));
+  k.add(new T.SphereGeometry(r,32,8,0,PI*2,PI*.62,PI*.38),TL.HULL,M(0,0,0,PI/2));
+  for(const s of[-1,1]){k.add(new T.CylinderGeometry(.25,.25,2.6,12),TL.ALU,M(0,0,s*2.4,PI/2));
+    for(let i=0;i<4;i++)k.add(new T.TorusGeometry(.9,.16,6,28),TL.FARM,M(0,0,s*(1.9+i*.38)))}
+  k.add(new T.BoxGeometry(5.2,.08,.08),TL.ALU,M(0,0,-1.2));
+  for(const s of[-1,1]){k.dish(.7,.2,18,TL.MIR,TL.CARB,M(s*2.7,0,-1.2,-PI/2),4);k.add(new T.BoxGeometry(.05,1.6,1.4),TL.RAD,M(s*1.8,0,-1.2))}
   return k.merge();
 }
 function relayStation(){ // larger hub that carries a beacon
@@ -641,8 +694,8 @@ void main(){
   const mat=new T.MeshStandardMaterial({map:tex(cc,1),roughnessMap:tex(oc),metalnessMap:tex(oc),emissiveMap:tex(ec,1),
     emissive:0xffffff,emissiveIntensity:2.2,roughness:1,metalness:1,envMapIntensity:1.1});
   const KINDS=[collectorHex(),collectorSail(),collectorDish(),collectorRosa()];
-  const PROB=[.5,.2,.13,.17],SIZE=[[2.4,4.6],[2.6,4.8],[2.1,3.6],[1.7,2.8]];
-  const share=narrow?.42:.85,dm=new T.Object3D(),rings=[];
+  const PROB=[.5,.2,.13,.17],SIZE=[[.09,.2],[.1,.22],[.08,.16],[.06,.12]];
+  const share=narrow?.9:2.2,dm=new T.Object3D(),rings=[];
   RINGS.forEach((g,ri)=>{
     const grp=new T.Group(),mats4=[[],[],[],[]],n=Math.round(g.n*share);
     for(let i=0;i<n;i++){
@@ -654,22 +707,32 @@ void main(){
     }
     mats4.forEach((list,k)=>{if(!list.length)return;const m=new T.InstancedMesh(KINDS[k],mat,list.length);list.forEach((x,i)=>m.setMatrixAt(i,x));m.frustumCulled=false;grp.add(m)});
     // sunlit dust along the ring
-    const N=Math.round(520*share*(g.n/200)),gp=new Float32Array(N*3);
+    const N=Math.round((narrow?2600:7000)*(g.n/200)),gp=new Float32Array(N*3);
     for(let i=0;i<N;i++){const t=Math.random()*PI*2,R=g.r+(Math.random()-.5)*2*g.w*1.4;gp.set([R*Math.cos(t),(Math.random()-.5)*2*g.h*1.4,R*Math.sin(t)],i*3)}
     const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(gp,3));
-    const dust=new T.Points(geo,new T.PointsMaterial({color:0xffe9cc,size:1.4*dpr,sizeAttenuation:false,transparent:true,opacity:.7,depthWrite:false}));
+    const dust=new T.Points(geo,new T.PointsMaterial({color:0xffe9cc,size:1.1*dpr,sizeAttenuation:false,transparent:true,opacity:.75,depthWrite:false}));
     dust.frustumCulled=false;grp.add(dust);
     scene.add(grp);rings.push({grp,ri,a:Math.random()*PI*2});
   });
-  // relay stations carry the beacons
-  {const st=IDS.filter(id=>STATION[id]),m=new T.InstancedMesh(relayStation(),mat,st.length);
-    st.forEach((id,i)=>{dm.position.copy(pos[id]);dm.rotation.set(0,0,0);dm.lookAt(0,0,0);dm.rotateZ(i*1.3);dm.scale.setScalar(1);dm.updateMatrix();m.setMatrixAt(i,dm.matrix)});
-    m.frustumCulled=false;scene.add(m)}
+  // megastructures carry the beacons: tiny next to the Sun, a dot until you zoom in
+  const HAB={projects:[oneill,.32,.05],skills:[torusCity,.4,.09],experience:[relayStation,.17,0],contact:[bernal,.38,.03]};
+  const spinners=[];
+  for(const id of IDS){if(!HAB[id])continue;const[mk,sc,spin]=HAB[id];
+    const holder=new T.Group();holder.position.copy(pos[id]);holder.lookAt(0,0,0);scene.add(holder);
+    const m=new T.Mesh(mk(),mat);m.scale.setScalar(sc);holder.add(m);if(spin)spinners.push([m,spin]);
+    // a local cloud of collectors and glints around each structure
+    const cl=Math.round(narrow?110:280),lists=[[],[],[],[]];
+    for(let i=0;i<cl;i++){let q=Math.random(),k=0;while(k<3&&q>PROB[k]){q-=PROB[k];k++}
+      const d=V(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(2.5+Math.pow(Math.random(),.6)*14);
+      dm.position.copy(pos[id]).add(d);dm.rotation.set(0,0,0);dm.lookAt(0,0,0);dm.rotateZ(Math.random()*PI*2);
+      const[s0,s1]=SIZE[k];dm.scale.setScalar(s0+(s1-s0)*Math.random());dm.updateMatrix();lists[k].push(dm.matrix.clone())}
+    lists.forEach((l,k)=>{if(!l.length)return;const im=new T.InstancedMesh(KINDS[k],mat,l.length);l.forEach((x,i)=>im.setMatrixAt(i,x));im.frustumCulled=false;scene.add(im)});
+  }
 
   const qy=new T.Quaternion(),Y=V(0,1,0);
   function update(dt){
     time+=dt;sunMat.uniforms.t.value=time;corona.material.uniforms.t.value=time;mats.forEach(m=>m.uniforms.t.value=time);
-    solar.rotation.y=time*OMEGA;
+    solar.rotation.y=time*OMEGA;for(const[m,w]of spinners)m.rotation.z+=w*dt;
     for(const g of rings){g.a+=RINGS[g.ri].v*dt;g.grp.quaternion.copy(ringQ[g.ri]).multiply(qy.setFromAxisAngle(Y,g.a))}
     // corona sheet faces the camera and grows to match the Sun's apparent edge up close
     const D=cam.position.length(),lf=D/Math.sqrt(Math.max(D*D-SUN_R*SUN_R,1));
